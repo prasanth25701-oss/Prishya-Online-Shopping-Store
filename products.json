@@ -1,0 +1,288 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prasanth | Java Developer Portfolio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #0b1120;
+    color: white;
+}
+
+header {
+    background: #111c32;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+}
+
+.logo {
+    color: #38bdf8;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+nav a:hover {
+    color: #38bdf8;
+}
+
+section {
+    padding: 80px 10%;
+}
+
+.home {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+}
+
+.home h1 {
+    font-size: 48px;
+    margin: 15px 0;
+}
+
+.home span {
+    color: #38bdf8;
+}
+
+.home p {
+    color: #cbd5e1;
+    line-height: 1.8;
+}
+
+.btn {
+    display: inline-block;
+    background: #38bdf8;
+    color: #0b1120;
+    padding: 12px 25px;
+    margin-top: 25px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+h2 {
+    color: #38bdf8;
+    font-size: 32px;
+    margin-bottom: 25px;
+}
+
+.card {
+    background: #17243b;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    border: 1px solid #263751;
+}
+
+.card p {
+    color: #cbd5e1;
+    line-height: 1.7;
+    margin-top: 10px;
+}
+
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.skills span {
+    background: #17243b;
+    border: 1px solid #38bdf8;
+    padding: 12px 20px;
+    border-radius: 6px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0;
+    background: #17243b;
+    border: 1px solid #38bdf8;
+    color: white;
+    border-radius: 5px;
+}
+
+button {
+    padding: 12px 25px;
+    background: #38bdf8;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #111c32;
+    color: #cbd5e1;
+}
+
+@media(max-width: 700px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 6px;
+        display: inline-block;
+    }
+
+    .home h1 {
+        font-size: 35px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">PRASANTH</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section class="home" id="home">
+    <div>
+        <h3>Hello, I'm</h3>
+        <h1>Prasanth K</h1>
+        <h2>Full Stack <span>Java Developer</span></h2>
+        <p>
+            Recent B.Com Graduate and aspiring Full Stack Java Developer.
+            Passionate about Java programming, web development,
+            database management and creating real-world applications.
+        </p>
+        <a href="#projects" class="btn">View My Projects</a>
+    </div>
+</section>
+
+<section id="about">
+    <h2>About Me</h2>
+    <div class="card">
+        <p>
+            I am a motivated graduate interested in Full Stack Java Development.
+            I have knowledge of Java, SQL, HTML, CSS, JavaScript and JSP.
+            I enjoy learning new technologies and developing practical
+            software applications.
+        </p>
+    </div>
+</section>
+
+<section id="skills">
+    <h2>Technical Skills</h2>
+    <div class="skills">
+        <span>Java</span>
+        <span>JDBC</span>
+        <span>Servlet</span>
+        <span>JSP</span>
+        <span>HTML</span>
+        <span>CSS</span>
+        <span>JavaScript</span>
+        <span>MySQL</span>
+        <span>SQL</span>
+        <span>Git & GitHub</span>
+        <span>Eclipse IDE</span>
+    </div>
+</section>
+
+<section id="education">
+    <h2>Education</h2>
+    <div class="card">
+        <h3>Bachelor of Commerce (B.Com)</h3>
+        <p>Graduation Completed</p>
+    </div>
+</section>
+
+<section id="projects">
+    <h2>My Projects</h2>
+
+    <div class="card">
+        <h3>Student Management System</h3>
+        <p>
+            Developed a web-based Student Management System using
+            Java, JSP, JDBC, MySQL, HTML and CSS.
+            The application manages student records and supports
+            inserting, viewing, updating and deleting student details.
+        </p>
+        <p><b>Technologies:</b> Java, JSP, JDBC, MySQL, HTML, CSS</p>
+    </div>
+
+    <div class="card">
+        <h3>Hospital Management System</h3>
+        <p>
+            A database project designed to manage patient records,
+            doctors, appointments and hospital information using SQL.
+        </p>
+        <p><b>Technologies:</b> SQL, MySQL</p>
+    </div>
+</section>
+
+<section id="contact">
+    <h2>Contact Me</h2>
+    <div class="card">
+        <form onsubmit="sendMessage(event)">
+            <input type="text" id="name" placeholder="Your Name" required>
+            <input type="email" id="email" placeholder="Your Email" required>
+            <textarea id="message" rows="5"
+                placeholder="Your Message" required></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Prasanth K | Full Stack Java Developer</p>
+</footer>
+
+<script>
+function sendMessage(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+    const message = document.getElementById("message").value;
+
+    const subject = encodeURIComponent("Portfolio Contact");
+    const body = encodeURIComponent(
+        "Name: " + name +
+        "\nEmail: " + email +
+        "\nMessage: " + message
+    );
+
+    window.location.href =
+        "mailto:YOUR_EMAIL@gmail.com?subject=" +
+        subject + "&body=" + body;
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,412 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#14213d">
+
+    <title>Prishya - Online Shopping Store</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- TOP STRIP -->
+    <div class="top-strip">
+        ✨ Great deals every day | Easy shopping, happy living
+    </div>
+
+    <!-- HEADER -->
+    <header class="site-header">
+
+        <a class="logo" href="#home">
+            Pri<span>shya</span>
+        </a>
+
+        <!-- SEARCH BAR -->
+        <div class="header-search">
+            <span>⌕</span>
+            <input
+                type="text"
+                id="search"
+                placeholder="Try Saree, Kurti, Shoes and more"
+                aria-label="Search products">
+        </div>
+
+        <nav class="main-nav">
+            <a href="#home">Home</a>
+            <a href="#products">Products</a>
+            <a href="#about">About</a>
+        </nav>
+
+        <!-- CART BUTTON -->
+        <button
+            class="cart-icon"
+            onclick="toggleCart()"
+            aria-label="Open shopping cart">
+            🛒 Cart (<b id="cart-count">0</b>)
+        </button>
+
+    </header>
+
+    <!-- CATEGORY NAVIGATION -->
+    <nav class="category-nav" aria-label="Shop by category">
+
+        <a href="#products" onclick="selectCategory('All')">All</a>
+        <a href="#products" onclick="selectCategory('Fashion')">Fashion</a>
+        <a href="#products" onclick="selectCategory('Electronics')">Electronics</a>
+        <a href="#products" onclick="selectCategory('Accessories')">Accessories</a>
+        <a href="#products" onclick="selectCategory('Footwear')">Footwear</a>
+        <a href="#products" onclick="selectCategory('Beauty')">Beauty</a>
+        <a href="#products" onclick="selectCategory('Home')">Home &amp; Kitchen</a>
+        <a href="#products" onclick="selectCategory('Sports')">Sports</a>
+        <a href="#products" onclick="selectCategory('Books')">Books</a>
+
+    </nav>
+
+    <main>
+
+        <!-- HERO SECTION -->
+        <section class="hero" id="home">
+
+            <div class="hero-copy">
+
+                <span class="eyebrow">
+                    THE EVERYDAY SHOPPING DESTINATION
+                </span>
+
+                <h1>
+                    Find your style.<br>
+                    <em>Love your choices.</em>
+                </h1>
+
+                <p>
+                    Discover trending picks across fashion,
+                    beauty, home and more — all in one place.
+                </p>
+
+                <a href="#products" class="shop-btn">
+                    Explore Collection →
+                </a>
+
+            </div>
+
+            
+       <div class="hero-art">
+         <div class="hero-circle"></div>
+
+         <div class="bag bag-one">PR</div>
+
+         <div class="bag bag-two">
+             <img
+               src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600"
+               alt="Prishya fashion handbag">
+    </div>
+
+    <div class="sparkle sparkle-one">✦</div>
+    <div class="sparkle sparkle-two">✧</div>
+</div>
+
+
+
+        </section>
+
+        <!-- BENEFITS SECTION -->
+        <section class="benefits">
+
+            <div>
+                <span>↩</span>
+                <p>
+                    <b>Easy Returns</b>
+                    <small>Hassle-free shopping</small>
+                </p>
+            </div>
+
+            <div>
+                <span>₹</span>
+                <p>
+                    <b>Great Prices</b>
+                    <small>Value in every order</small>
+                </p>
+            </div>
+
+            <div>
+                <span>✓</span>
+                <p>
+                    <b>Wide Selection</b>
+                    <small>Something for everyone</small>
+                </p>
+            </div>
+
+            <div>
+                <span>⌂</span>
+                <p>
+                    <b>Home Delivery</b>
+                    <small>Shop from anywhere</small>
+                </p>
+            </div>
+
+        </section>
+
+        <!-- PRODUCTS SECTION -->
+        <section class="products-section" id="products">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="eyebrow">MADE FOR YOUR EVERYDAY</span>
+                    <h2>Shop our collection</h2>
+                    <p>Explore products picked for you.</p>
+                </div>
+
+                <span class="collection-tag">160+ choices</span>
+
+            </div>
+
+            <!-- FILTERS -->
+            <div class="filters">
+
+                <label>
+                    Category
+
+                    <select id="category">
+                        <option value="All">All Categories</option>
+                        <option value="Fashion">Fashion</option>
+                        <option value="Electronics">Electronics</option>
+                        <option value="Accessories">Accessories</option>
+                        <option value="Footwear">Footwear</option>
+                        <option value="Beauty">Beauty</option>
+                        <option value="Home">Home &amp; Kitchen</option>
+                        <option value="Sports">Sports</option>
+                        <option value="Books">Books</option>
+                    </select>
+                </label>
+
+                <label>
+                    Sort by
+
+                    <select id="sort">
+                        <option value="default">Recommended</option>
+                        <option value="low">Price: Low to High</option>
+                        <option value="high">Price: High to Low</option>
+                    </select>
+                </label>
+
+            </div>
+
+            <!-- PRODUCT DISPLAY -->
+            <div
+                class="product-container"
+                id="product-list"
+                aria-live="polite">
+            </div>
+
+            <!-- PRODUCT DETAILS SECTION -->
+            <section
+                class="product-details-section"
+                id="product-details-section"
+                hidden>
+
+                <button
+                    type="button"
+                    class="back-to-products"
+                    onclick="closeProductDetails()">
+                    ← Back to Products
+                </button>
+
+                <!-- SELECTED PRODUCT DETAILS -->
+                <div
+                    class="product-details-content"
+                    id="product-details-content">
+                </div>
+
+                <!-- RELATED PRODUCTS -->
+                <div class="related-products-section">
+
+                    <h2>You May Also Like</h2>
+
+                    <div
+                        class="product-container related-products"
+                        id="related-products">
+                    </div>
+
+                </div>
+
+            </section>
+
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section class="about" id="about">
+
+            <span class="eyebrow">WELCOME TO PRISHYA</span>
+
+            <h2>A little more joy in every shop.</h2>
+
+            <p>
+                Prishya is your online shopping destination.
+                Discover quality products, explore the latest
+                trends, and enjoy shopping at affordable prices.
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- CART SECTION -->
+    <section class="cart-section" id="cart-section">
+
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <button onclick="toggleCart()">✕</button>
+        </div>
+
+        <div id="cart-items"></div>
+
+        <div class="cart-footer">
+
+            <h3>
+                Total: ₹<span id="cart-total">0</span>
+            </h3>
+
+            <button
+                class="checkout-btn"
+                onclick="openCheckout()">
+                Proceed to Checkout
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- CHECKOUT MODAL -->
+    <div class="modal" id="checkout-modal">
+
+        <div class="modal-content">
+
+            <button
+                type="button"
+                class="close-btn"
+                onclick="closeCheckout()">
+                ✕
+            </button>
+
+            <span class="eyebrow">ALMOST THERE</span>
+
+            <h2>Delivery details</h2>
+
+            <form id="checkout-form">
+
+                <!-- CUSTOMER NAME -->
+                <input
+                    type="text"
+                    id="customer-name"
+                    placeholder="Your Name"
+                    required>
+
+                <!-- EMAIL -->
+                <input
+                    type="email"
+                    id="customer-email"
+                    placeholder="Email Address"
+                    required>
+
+                <!-- PHONE -->
+                <input
+                    type="tel"
+                    id="customer-phone"
+                    placeholder="Phone Number"
+                    pattern="[0-9]{10}"
+                    maxlength="10"
+                    required>
+
+                <!-- ADDRESS -->
+                <textarea
+                    id="customer-address"
+                    placeholder="Delivery Address"
+                    required></textarea>
+
+                <!-- PAYMENT SECTION -->
+                <div class="payment-section">
+
+                    <h3>Select Payment Method</h3>
+
+                    <label>
+                        <input
+                            type="radio"
+                            name="payment"
+                            value="COD"
+                            required>
+                        <span>Cash on Delivery</span>
+                    </label>
+
+                    <label>
+                        <input
+                            type="radio"
+                            name="payment"
+                            value="UPI">
+                        <span>UPI / Google Pay</span>
+                    </label>
+
+                    <label>
+                        <input
+                            type="radio"
+                            name="payment"
+                            value="Card">
+                        <span>Debit / Credit Card</span>
+                    </label>
+
+                </div>
+
+                <!-- PAYMENT INFORMATION -->
+                <div id="payment-extra"></div>
+
+                <p class="payment-note">
+                    Note: UPI and Card payments are demo simulations.
+                    No real money will be transferred.
+                </p>
+
+                <!-- PLACE ORDER -->
+                <button
+                    type="submit"
+                    class="checkout-btn">
+                    Place Order
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- ORDER SUCCESS MESSAGE -->
+    <div
+        class="success-message"
+        id="success-message"
+        role="status"
+        aria-live="polite">
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+
+        <a class="logo footer-logo" href="#home">
+            Pri<span>shya</span>
+        </a>
+
+        <p>Discover more. Shop happier.</p>
+
+        <small>
+            © 2027 Prishya. All Rights Reserved.
+        </small>
+
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script src="myApp.js"></script>
+
+</body>
+</html>
